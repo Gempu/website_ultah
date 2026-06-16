@@ -1,0 +1,81 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+  --color-sepia: var(--sepia);
+  --color-sepia-deep: var(--sepia-deep);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --color-vault: var(--vault);
+  --color-vault-glow: var(--vault-glow);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Dancing Script", cursive;
+  --font-type: "Special Elite", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.96 0.025 85);
+  --foreground: oklch(0.28 0.04 50);
+  --cream: oklch(0.96 0.03 85);
+  --parchment: oklch(0.92 0.045 80);
+  --sepia: oklch(0.55 0.08 55);
+  --sepia-deep: oklch(0.38 0.07 45);
+  --ink: oklch(0.25 0.04 45);
+  --gold: oklch(0.72 0.13 75);
+  --rose: oklch(0.65 0.13 25);
+  --vault: oklch(0.22 0.04 40);
+  --vault-glow: oklch(0.82 0.15 75);
+  --primary: oklch(0.38 0.07 45);
+  --primary-foreground: oklch(0.96 0.03 85);
+  --muted: oklch(0.88 0.04 80);
+  --muted-foreground: oklch(0.45 0.05 50);
+  --border: oklch(0.78 0.05 70);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-cream); color: var(--color-ink); font-family: var(--font-serif); }
+  body {
+    background-image:
+      radial-gradient(ellipse at top, oklch(0.98 0.03 85) 0%, transparent 60%),
+      radial-gradient(ellipse at bottom, oklch(0.88 0.06 70) 0%, transparent 70%);
+    min-height: 100vh;
+  }
+}
+
+@utility glass-academic {
+  background: color-mix(in oklab, var(--color-cream) 55%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--color-sepia) 25%, transparent);
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--color-sepia-deep) 30%, transparent);
+}
+
+@utility paper-texture {
+  background-color: var(--color-parchment);
+  background-image:
+    radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--color-sepia) 8%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, color-mix(in oklab, var(--color-sepia-deep) 10%, transparent) 0, transparent 40%);
+  box-shadow: inset 0 0 60px color-mix(in oklab, var(--color-sepia) 18%, transparent);
+}
+
+@utility text-glow-gold {
+  text-shadow: 0 0 18px color-mix(in oklab, var(--vault-glow) 60%, transparent), 0 0 40px color-mix(in oklab, var(--vault-glow) 30%, transparent);
+}
